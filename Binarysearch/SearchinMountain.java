@@ -1,0 +1,75 @@
+// public class SearchinMountain {
+//     public static void main(String[] args) {
+//         int[]arr={0,1,3,4,5,3,2,1};
+//         int target=2;
+//         System.out.println(search(arr,target));
+        
+//     } 
+//     static int search(int[]arr,int target){
+//         int peak=peakIndexInMountainArr(arr);
+//         int firsttry=orderAgnostic(arr, target,0,peak);
+//         if (firsttry!=-1) {
+//             return firsttry;
+//          //otherwise try to search in second half
+//         }else{
+//             return orderAgnostic(arr, target, peak+1,arr.length-1);
+//         }
+
+//     }
+//      static int peakIndexInMountainArr(int []arr){
+//         int start=0;
+//         int end=arr.length-1;
+
+//         while (start<end) {
+//             int mid = start+(end-start)/2;
+//             if (arr[mid]>arr[mid+1]) {
+//                 //you are in decresing part of an array this may be the answer but look at left
+//                 end =mid;
+                
+//             }
+//             else{
+//                 //you are in incresing part of an araay
+//                 start=mid+1;
+//             }
+//         }
+//         //in the end, start==end pointing to the largest element in arr
+//         return start;
+//     }
+ 
+//     static int orderAgnostic(int[]arr,int target,int start,int end){
+        
+
+//         boolean isAsc;
+//         if (arr[start]<arr[end]) {
+//             isAsc=true;
+//         }else{
+//             isAsc=false;
+//         }
+//         while (start<=end) {
+//             //find the middle element
+//             int mid=start+(end-start)/2;
+//             if (arr[mid]==target) {
+//                 return mid;
+                
+//             }
+//             if (isAsc) {
+//                 if (target<arr[mid]) {
+//                     end=mid-1;
+//                  }else if (target>arr[mid]) {
+//                     start=mid+1;
+//                  }
+//             }else{
+//                 if (target>arr[mid]) {
+//                     end=mid-1;
+//                  }else if (target<arr[mid]) {
+//                     start=mid+1;
+//                  }
+    
+//             }
+
+            
+//         }
+//         return-1;
+//     }
+// }
+
